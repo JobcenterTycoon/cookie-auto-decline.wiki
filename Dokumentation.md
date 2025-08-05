@@ -72,7 +72,7 @@ Beispiel: `noframe: true`
 
 ### checkcookie
 
-legt fest welcher Cookie auf vorhandensein geprüft werden soll. Ist der Cookie bereits vorhanden wird die Regel nicht angewendet. Damit wird verhindert das z.b. bereits von vorherigen Besuchen gesetzte Cookie Banner Einstellungen überschrieben werden. Wird `checkcookie` nicht gesetzt wird das Vorhadensein des Namens des ersten Cookies von `setcookie` geprüft.
+legt fest welcher Cookie oder deren Inhalt auf vorhandensein geprüft werden soll. Ist der Cookie bereits vorhanden wird die Regel nicht angewendet. Damit wird verhindert das z.b. bereits von vorherigen Besuchen gesetzte Cookie Banner Einstellungen überschrieben werden. Wird `checkcookie` nicht gesetzt wird das Vorhadensein des Namens des ersten Cookies von `setcookie` geprüft.
 
 **Beispiel**: `checkcookie: 'consentgotset'`
 
@@ -92,7 +92,7 @@ legt fest welcher Cookie auf vorhandensein geprüft werden soll. Ist der Cookie 
 
 
 Normaler Selektor: `selector: '#cookiebanner button#cookiedecline'`<br>
-Mobiler Selektor: `selectormobile: 'div[class^="styles_wrapper__"] > div[class^="styles_contentWrapper__"] > div:first-child + div + button[class*="buttonCmp"]'`
+Mobiler Selektor: `selectormobile: '#cookiebannermobile button#cookiedecline'`<br>
 Selektor mit `>>`: `selector: 'ing-cc-manager >> ing-dialog-frame > ing-cc-dialog-level0 >> ing-button.cc-l0__button__more'`<br>
 Selektor mit `->`: `selector: '.popover-content button[data-t="showCookiesSettings"] -> .popover-content button[data-t="rejectAll"]'`
 
