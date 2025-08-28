@@ -8,7 +8,7 @@ Details zu Berechtigungen:
 
 <hr>
 
-English Version 🇺🇸
+<b>English Version </b> 🇺🇸
 
 Permission details:
 
