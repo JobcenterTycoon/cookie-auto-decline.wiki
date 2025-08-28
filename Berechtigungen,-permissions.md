@@ -10,7 +10,7 @@ Details zu Berechtigungen:
 
 English Version 🇺🇸
 
-Permission details
+Permission details:
 
 <ul>
     <li><b>host_permissions all_urls</b> is needed for the addon to be able to access the website HTML code to be able to find and click cookie banner and placing cookies.</li>
