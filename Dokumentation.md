@@ -119,3 +119,11 @@ Selektor mit `->`: `selector: '.popover-content button[data-t="showCookiesSettin
 `keinesichtbarkeitsprüfung` verhindert das das Addon prüft ob das ausgewählte Element sichtbar ist wenn der Wert auf `true` gesetzt ist. Standardmäßig klickt das Addon nur wenn das Element laut der internen Prüfung sichtbar ist.
 
 **Beispiel**: `keinesichtbarkeitsprüfung: true`
+
+## setterscript:
+
+### nowww
+
+`nowww` legt fest das Cookies immer ohne `www.` gesetzt werden sofern der Wert auf `true` gesetzt ist.
+
+**Beispiel**: `nowww: true`
