@@ -86,6 +86,8 @@ legt fest welcher Cookie oder deren Inhalt auf vorhandensein geprüft werden sol
 
 `->` um mehrere Selektoren hintereinander zu klicken. Der nächste Selektor wird nur aktiviert wenn der Klick des vorherigen Selektors erfolgreich war. Also `Selektor -> Selektor2`
 
+`,,` um 2 verschiedene Selektoren abzutrennen. Beide Selektoren werden dann unabhängig voneinander betrachtet und gleichzeitig gesucht. Ist ein Selektor erfolgreich wird der zweite nicht weiter gesucht.
+
 `selectormobile` ist ein optionaler Selektor für mobile Geräte und verhält sich wie der normale Selektor.
 
 **Beispiele**:
