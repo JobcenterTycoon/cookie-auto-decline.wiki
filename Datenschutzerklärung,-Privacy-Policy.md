@@ -1,3 +1,5 @@
+<b>Deutsche Version </b> 🇩🇪
+
 Datenschutzerklärung:
 
 Das Addon "Cookie auto decline" setzt auf manchen Webseiten Cookies oder/und localStorage Objekte um zu verhindern das der Cookie Banner erscheint. Die Cookies/localStorage Objekte sind für alle Benutzer gleich bis auf die Datumsangabe/Zeitangabe und werden nicht vom Addon an den Entwickler oder Drittseiten übertragen.
