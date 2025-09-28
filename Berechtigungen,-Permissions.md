@@ -1,3 +1,5 @@
+<b>Deutsche Version </b> 🇩🇪
+
 Details zu Berechtigungen:
 
 <ul>
