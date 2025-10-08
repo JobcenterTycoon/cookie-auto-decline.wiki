@@ -5,7 +5,7 @@ Details zu Berechtigungen:
 <ul>
     <li><b>host_permissions all_urls</b> wird benötigt damit das Addon auf das HTML der Webseite zugreifen kann. Dies wird benötigt um Cookie Banner zu finden und zu klicken sowie Cookies zu setzen.</li>
     <li><b>activeTab</b> wird benötigt damit das Addon zwischen dem Content Script (der Script der direkt auf der Webseite ausgeführt wird) und dem Popup Script (der Script der im Popup läuft sobald man ihn öffnet) kommunizieren kann. Dies wird benötigt um den Cookie Banner Status zu übermitteln (z.b. Cookie Banner gefunden? Ja/Nein). </li>
-    <li><b>storage</b> wird benötigt um Nutzereinstellungen zu speichern (z.b. ob das Addon auf der Webseite vom Nutzer deaktiviert wurde). Bei der deinstallation des Addons werden die Daten vom Browser gelöscht.</li>
+    <li><b>storage</b> wird benötigt um Nutzereinstellungen zu speichern (z.b. ob das Addon auf der Webseite vom Nutzer deaktiviert wurde). Bei der Deinstallation des Addons werden die Daten vom Browser gelöscht.</li>
   </ul>
 
 <hr>
