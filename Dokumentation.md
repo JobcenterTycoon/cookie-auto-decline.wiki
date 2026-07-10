@@ -8,7 +8,7 @@ Die spezifischen Regeln befinden sich in der Konstante "regeln" je eine in beide
 ```
 {
 seite: 't3n.de',
-setcookie: 'consentUUID=a7f00152-3ceb-4694-a759-422cb7b302ad_26_35_38_40_43_44_46;'
+setcookieakzeptieren: 'consentUUID=a7f00152-3ceb-4694-a759-422cb7b302ad_26_35_38_40_43_44_46;'
 }
 ```
 
@@ -18,7 +18,7 @@ Folgende Attribute lassen sich setzen:
 
 ### seite
 
-`seite` behinhaltet die Seite auf die die Regel zutrifft. Mehrere Seiten werden mit einem `,` separiert. Beispiel: `example.com,beispiel.de,subdomain.test.de`.
+`seite` beinhaltet die Seite auf die die Regel zutrifft. Mehrere Seiten werden mit einem `,` separiert. Beispiel: `example.com,beispiel.de,subdomain.test.de`.
 
 Subdomains sowie Sub Subdomains werden automatisch mit abgedeckt. `google.com` trifft also auch auf `subdomain.google.com` zu.
 
@@ -28,29 +28,25 @@ Hat man mehrere Regeln für die gleiche Domain muss die Regel für die darunterl
 
 <hr>
 
-### setcookie
+### setcookieakzeptieren & setcookieablehnen
 
-`setcookie` setzt Cookies. Dazu reicht es den Namen und den Wert anzugeben und mit einem `;` abzuschließen. Mehrere Cookies werden mit `_,_` abgetrennt (_ steht für ein Leerzeichen).
+`setcookieakzeptieren` & `setcookieablehnen` setzen Cookies. Dazu reicht es den Namen und den Wert anzugeben und mit einem `;` abzuschließen (Siehe Beispiel). Mehrere Cookies werden mit `_,_` abgetrennt (_ steht für ein Leerzeichen). Je nach Einstellung des Nutzers wird bevorzugt entweder `setcookieakzeptieren` (Alle akzeptieren) oder `setcookieablehnen` (Alle ablehnen) gesetzt.
 
-**Beispiel**: `setcookie: 'consent=true; , tracking=false;'`
+**Beispiel**: `setcookieakzeptieren: 'consent=true; , tracking=false;'`
 
 <hr>
 
-### setstoragename & setstoragecontent
+### setstorageakzeptieren & setstorageablehnen
 
-Setzen LocalStorage Items. `setstoragename` legt den Namen fest und `setstoragecontent` den Inhalt. Um mehrere LocalStorage Items zu setzen trennt man die Werte im `setstoragename` mit einem `,` ab. Bei `setstoragecontent` trennt man die Werte mit `_;_` ab (_ steht für ein Leerzeichen). Die Position der beiden Werte bestimmt deren zusammengehörigkeit.
+`setstorageakzeptieren` & `setstorageablehnen` setzen LocalStorage Items. Dazu wird der Name und der Inhalt gesetzt (Siehe Beispiel). Mehrere LocalStorage Items werden mit `_,,_` abgetrennt (_ steht für ein Leerzeichen). Je nach Einstellung des Nutzers wird bevorzugt entweder `setstorageakzeptieren` (Alle akzeptieren) oder `setstorageablehnen` (Alle ablehnen) gesetzt.
 
 **Beispiele**: 
 
-```
-setstoragename: 'ads,tracking,consent,social',
-setstoragecontent: 'rejected ; rejected ; true ; rejected'
-```
 
-```
-setstoragename: 'consent',
-setstoragecontent: '1'
-```
+`setstorageablehnen: 'cookie-consent=refuse'`
+
+`setstorageakzeptieren: 'vdk-matomo-enabled=true ,, vdk-required-enabled=true ,, vdk-status=acceptAll ,, vdk-youtube-enabled=true'`
+
 
 <hr>
 
@@ -72,15 +68,15 @@ Beispiel: `noframe: true`
 
 ### checkcookie
 
-legt fest welcher Cookie oder deren Inhalt auf vorhandensein geprüft werden soll. Ist der Cookie bereits vorhanden wird die Regel nicht angewendet. Damit wird verhindert das z.b. bereits von vorherigen Besuchen gesetzte Cookie Banner Einstellungen überschrieben werden. Wird `checkcookie` nicht gesetzt wird das Vorhadensein des Namens des ersten Cookies von `setcookie` geprüft.
+legt fest welcher Cookie oder deren Inhalt auf vorhandensein geprüft werden soll. Ist der Cookie bereits vorhanden wird die Regel nicht angewendet. Damit wird verhindert das z.b. bereits von vorherigen Besuchen gesetzte Cookie Banner Einstellungen überschrieben werden. Wird `checkcookie` nicht gesetzt wird das Vorhandensein des Namens des ersten Cookies von `setcookieakzeptieren` bzw. `setcookieablehnen` geprüft.
 
 **Beispiel**: `checkcookie: 'consentgotset'`
 
 ## script:
 
-### selector & selectormobile
+### selectorakzeptieren, selectorablehnen, selectormobileakzeptieren, selectormobileablehnen
 
-`selector` legt den Selektor fest mit der nach Cookie Bannern und deren Knöpfen gesucht wird. Dabei gibt es spezielle Anweisungen die innerhalb des Selektors genutzt werden können:
+`selectorakzeptieren` bzw. `selectorablehnen` legt den Selektor fest mit der nach Cookie Bannern und deren Knöpfen gesucht wird. Je nach Einstellung des Nutzers wird entweder `selectorakzeptieren` (Alle akzeptieren) oder `selectorablehnen` (Alle ablehnen) bevorzugt. Dabei gibt es spezielle Anweisungen die innerhalb des Selektors genutzt werden können:
 
 `>>` um Inhalte in **geöffneten** ShadowRoots auswählen zu können. Dazu wählt man das Element unmittelbar vor dem ShadowRoot aus, dann `_>>_` (_ steht für ein Leerzeichen) und danach kommt das Element innerhalb des ShadowRoots. Es kann auch mehrmals hintereinander benutzt werden.
 
@@ -88,15 +84,15 @@ legt fest welcher Cookie oder deren Inhalt auf vorhandensein geprüft werden sol
 
 `,,` um 2 verschiedene Selektoren abzutrennen. Beide Selektoren werden dann unabhängig voneinander betrachtet und gleichzeitig gesucht. Ist ein Selektor erfolgreich wird der zweite nicht weiter gesucht.
 
-`selectormobile` ist ein optionaler Selektor für mobile Geräte und verhält sich wie der normale Selektor.
+`selectormobileakzeptieren` bzw. `selectormobileablehnen` ist ein optionaler Selektor für mobile Geräte und verhält sich wie der normale Selektor.
 
 **Beispiele**:
 
 
-Normaler Selektor: `selector: '#cookiebanner button#cookiedecline'`<br>
-Mobiler Selektor: `selectormobile: '#cookiebannermobile button#cookiedecline'`<br>
-Selektor mit `>>`: `selector: 'ing-cc-manager >> ing-dialog-frame > ing-cc-dialog-level0 >> ing-button.cc-l0__button__more'`<br>
-Selektor mit `->`: `selector: '.popover-content button[data-t="showCookiesSettings"] -> .popover-content button[data-t="rejectAll"]'`
+Normaler Selektor: `selectorablehnen: '#cookiebanner button#cookiedecline'`<br>
+Mobiler Selektor: `selectormobileablehnen: '#cookiebannermobile button#cookiedecline'`<br>
+Selektor mit `>>`: `selectorablehnen: 'ing-cc-manager >> ing-dialog-frame > ing-cc-dialog-level0 >> ing-button.cc-l0__button__more'`<br>
+Selektor mit `->`: `selectorablehnen: '.popover-content button[data-t="showCookiesSettings"] -> .popover-content button[data-t="rejectAll"]'`
 
 <hr>
 
@@ -110,7 +106,7 @@ Selektor mit `->`: `selector: '.popover-content button[data-t="showCookiesSettin
 
 ### countdown
 
-`countdown` ändert die Klick und Suchgeschwindigkeit. Default Wert ist `302` (302ms). Eine Erhöhung wird benötigt wenn der Cookie Banner Script langsamer reagiert als das Addon und der Klick sonst "verschluckt" wird oder andere Fehler auftreten (z.b. das der Cookie Banner sich aufhängt oder nach dem Klick nur teilweise entfernt wird).
+`countdown` ändert die Klick und Suchgeschwindigkeit. Default Wert ist `302` (302 ms). Eine Erhöhung wird benötigt wenn der Cookie Banner Script langsamer reagiert als das Addon und der Klick sonst "verschluckt" wird oder andere Fehler auftreten (z.b. das der Cookie Banner sich aufhängt oder nach dem Klick nur teilweise entfernt wird).
 
 **Beispiel**: `countdown: 1000`
 
